@@ -6,16 +6,16 @@ Related to entry [N22](https://openquantumproblems.com/p/N22) of the Open Quantu
 
 Let $\mathbb C^{d+1}=\mathbb C^d\oplus\mathbb C f$, $d\ge2$, with $P_{\rm core}$ the projector onto the first summand ("the core") and $P_f=|f\rangle\langle f|$. Let $x_1,\dots,x_{d+1}\in\mathbb R^d$ be unit vectors forming a regular simplex, $\langle x_i,x_j\rangle=-1/d$ for $i\ne j$, so that $\sum_i P_i=\frac{d+1}{d}P_{\rm core}$ with $P_i=|x_i\rangle\langle x_i|$. The **singly flagged regular simplex** is the $(d+2)$-outcome POVM
 $$E_i=\tfrac{d}{d+1}P_i\quad(i=1,\dots,d+1),\qquad E_f=P_f .$$
-For a POVM $M$ on $\mathbb C^{d+1}$ let $\mathcal D_v(M)_a=vM_a+(1-v)\operatorname{Tr}(M_a)\,I/(d+1)$. Let $v^*(E)$ be the largest $v$ for which $\mathcal D_v(E)$ is projective-simulable, i.e. a convex combination of projective measurements followed by classical relabelling of outcomes. Since a relabelled projective measurement is again a projective measurement with some outcomes possibly empty, it is enough to consider convex combinations of *labelled projective measurements* $F=(F_1,\dots,F_{d+1},F_f)$.
+For a POVM $M$ on $\mathbb C^{d+1}$ let $\mathcal D_v(M)_a=vM_a+(1-v)\operatorname{Tr}(M_a)\,I/(d+1)$. Let $v^{\ast}(E)$ be the largest $v$ for which $\mathcal D_v(E)$ is projective-simulable, i.e. a convex combination of projective measurements followed by classical relabelling of outcomes. Since a relabelled projective measurement is again a projective measurement with some outcomes possibly empty, it is enough to consider convex combinations of *labelled projective measurements* $F=(F_1,\dots,F_{d+1},F_f)$.
 
 ## Theorem
 
 For every $d\ge2$,
-$$v^*(E)=\frac{(d+1)s^2-1}{d},\qquad s=\frac{(d-1)\sqrt{d+1}}{d\sqrt d-1}.$$
+$$v^{\ast}(E)=\frac{(d+1)s^2-1}{d},\qquad s=\frac{(d-1)\sqrt{d+1}}{d\sqrt d-1}.$$
 
 | total dimension $d+1$ | 3 | 4 | 5 |
 |---|---|---|---|
-| $v^*$ | $(16+18\sqrt2)/49=0.846038$ | $0.878258$ | $0.897959$ |
+| $v^{\ast}$ | $(16+18\sqrt2)/49=0.846038$ | $0.878258$ | $0.897959$ |
 
 **Prior work.** The case $d=2$ is the flagged qubit trine, reported in [N22 issue #67](https://github.com/jpbruneton/open_quantum_problems/issues/67) (0xVora) and also in [sparklesviii23/solved-conjectures](https://github.com/sparklesviii23/solved-conjectures). The exact threshold of the *unflagged* regular simplex, and the $\sqrt G$ + rank-one Schur witness used in Step 2 below, are in the same repository (`proofs/15-SIMPLEX-AND-DUAL-REDUCTION.md`). The upper bound below adapts that technique to the flagged case. We did not find the flagged formula for $d\ge3$ elsewhere. In total dimension 4 the value $0.878$ is larger than the flagged Hesse value $0.78233$ of Cobucci et al. ([arXiv:2508.03652](https://arxiv.org/abs/2508.03652)), so this family does not improve the bound N22 asks about.
 
@@ -28,7 +28,7 @@ and the defining identity of $s$ is $s\,(d\sqrt d-1)=(d-1)\sqrt{d+1}$.
 For a POVM $M$ write
 $$S(M)=\sum_{i=1}^{d+1}\operatorname{Tr}(P_iM_i),\qquad p(M)=\operatorname{Tr}\big(P_f(I-M_f)\big),\qquad q(M)=\operatorname{Tr}(P_{\rm core}M_f).$$
 
-## Step 1. Lower bound: an explicit simulation at $v^*$
+## Step 1. Lower bound: an explicit simulation at $v^{\ast}$
 
 Fix a label $j$ and a sign $\sigma=\pm1$. Let
 $$z=\sigma s\,f+\sqrt{1-s^2}\,x_j .$$
@@ -44,7 +44,7 @@ where the last equality is the defining identity of $s$ ($(d-1)\sqrt{d+1}+s=d\sq
 - The stabiliser of $x_i$ acts on $x_i^\perp\cap\mathbb C^d$ by the standard representation of $S_d$, which is irreducible and has no trivial component. Hence $\bar F_i=\alpha P_i+\gamma(P_{\rm core}-P_i)+\varphi P_f$, and $\bar F_f=\mu P_f+\nu P_{\rm core}$.
 - The constants follow from totals over the $d+1$ labels: the core labels receive $d$ basis vectors in each measurement, so $\operatorname{Tr}\bar F_i=\frac d{d+1}$; the total score is $ds^2$, so $\alpha=\frac{ds^2}{d+1}$; the $f$-weight of the core vectors is $1-s^2$, so $\varphi=\frac{1-s^2}{d+1}$. Further, $\mu=s^2$, and $\nu=\frac{1-s^2}d$ because the average of $P_j$ over $j$ is $P_{\rm core}/d$.
 
-Put $p^*=1-s^2$. Then $\mathcal D_{v}(E)$ with $v=v^*$, i.e. $d(1-v)/(d+1)=p^*$, has exactly the same values: $\operatorname{Tr}(P_i\cdot)=\frac{d}{d+1}(1-p^*)=\frac{ds^2}{d+1}$ and $\langle f|\cdot|f\rangle=\frac{p^*}{d+1}$ for outcome $i$, trace $\frac d{d+1}$, and $1-p^*=s^2$ on $f$ and $p^*/d$ on each core direction for outcome $f$. So $\bar F=\mathcal D_{v^*}(E)$, and $v^*(E)\ge v^*$.
+Put $p^{\ast}=1-s^2$. Then $\mathcal D_{v}(E)$ with $v=v^{\ast}$, i.e. $d(1-v)/(d+1)=p^{\ast}$, has exactly the same values: $\operatorname{Tr}(P_i\cdot)=\frac{d}{d+1}(1-p^{\ast})=\frac{ds^2}{d+1}$ and $\langle f|\cdot|f\rangle=\frac{p^{\ast}}{d+1}$ for outcome $i$, trace $\frac d{d+1}$, and $1-p^{\ast}=s^2$ on $f$ and $p^{\ast}/d$ on each core direction for outcome $f$. So $\bar F=\mathcal D_{v^{\ast}}(E)$, and $v^{\ast}(E)\ge v^{\ast}$.
 
 ## Step 2. Upper bound: a linear witness
 
@@ -63,9 +63,9 @@ $$\langle x_i,H^{-1}x_i\rangle=\frac{1}{d^2t}+\frac{1-1/d^2}{u}=1$$
 $$S\le\sum_{i\ne j}\operatorname{Tr}(HF_i)=\operatorname{Tr}\big(H(I-F_f)\big)=a-\langle z|H|z\rangle\le a-t\,q,$$
 using $H\ge tP_{\rm core}$ (as $u\ge t$). This is (W), because $p=q$.
 
-**Case $2\le k\le d$.** At most $\ell\le d-1$ core labels occur; enlarge them to a set $J$ of exactly $\ell$ labels. Let $V$ be the $d\times\ell$ matrix with columns $x_i$, $i\in J$, and $G=V^*V$. Its eigenvalues are $\frac{d+1}d$ (multiplicity $\ell-1$) and $\frac{k}{d}$ on the all-ones vector, because $\|\sum_{i\in J}x_i\|^2=\ell k/d$. Let
-$$Z=\operatorname{Tr}\sqrt G=(\ell-1)\sqrt{\tfrac{d+1}d}+\sqrt{\tfrac kd},\qquad H=\frac Z\ell\sqrt{VV^*}.$$
-By symmetry the diagonal of $\sqrt G$ is constant, equal to $Z/\ell$. Since $H^{+}=\frac\ell Z\,VG^{-3/2}V^*$, we get $\langle x_i,H^+x_i\rangle=\frac\ell Z(\sqrt G)_{ii}=1$ for $i\in J$, so $P_i\le H$ by the Schur criterion. Hence $S\le\operatorname{Tr}\big(H\,P_{\rm core}(I-F_f)P_{\rm core}\big)$.
+**Case $2\le k\le d$.** At most $\ell\le d-1$ core labels occur; enlarge them to a set $J$ of exactly $\ell$ labels. Let $V$ be the $d\times\ell$ matrix with columns $x_i$, $i\in J$, and $G=V^{\ast}V$. Its eigenvalues are $\frac{d+1}d$ (multiplicity $\ell-1$) and $\frac{k}{d}$ on the all-ones vector, because $\|\sum_{i\in J}x_i\|^2=\ell k/d$. Let
+$$Z=\operatorname{Tr}\sqrt G=(\ell-1)\sqrt{\tfrac{d+1}d}+\sqrt{\tfrac kd},\qquad H=\frac Z\ell\sqrt{VV^{\ast}}.$$
+By symmetry the diagonal of $\sqrt G$ is constant, equal to $Z/\ell$. Since $H^{+}=\frac\ell Z\,VG^{-3/2}V^{\ast}$, we get $\langle x_i,H^+x_i\rangle=\frac\ell Z(\sqrt G)_{ii}=1$ for $i\in J$, so $P_i\le H$ by the Schur criterion. Hence $S\le\operatorname{Tr}\big(H\,P_{\rm core}(I-F_f)P_{\rm core}\big)$.
 
 Let $\Pi=I-F_f$, a projector of rank $\ell$. Since $\Pi P_{\rm core}\Pi=\Pi-|\Pi f\rangle\langle\Pi f|$ and $\|\Pi f\|^2=p$, the operator $P_{\rm core}\Pi P_{\rm core}$ has nonzero eigenvalues $1$ (multiplicity $\ell-1$) and $1-p$. The nonzero eigenvalues of $H$ are $\frac Z\ell\sqrt{\frac{d+1}d}$ (multiplicity $\ell-1$) and the smaller one $h_{\min}=\frac Z\ell\sqrt{\frac kd}$. By von Neumann's trace inequality,
 $$S\le\operatorname{Tr}H-h_{\min}\,p=\frac{Z^2}\ell-h_{\min}\,p .$$
@@ -88,7 +88,7 @@ This proves (W).
 
 ## Step 3. Conclusion
 
-For $\mathcal D_v(E)$ one computes $p=q=\frac{d(1-v)}{d+1}$ and $S=d(1-p)$, so $W(\mathcal D_v(E))=d-(d-t)\,p$. Thus (W) holds iff $p\ge\frac{b}{d-t}$. Using $u=s\sqrt{(d+1)/d}$ and the definition of $s$, $\frac{(d-1)u}{d-t}=s^2$, hence $\frac b{d-t}=1-s^2$. So simulability forces $\frac{d(1-v)}{d+1}\ge1-s^2$, i.e. $v\le\frac{(d+1)s^2-1}d=v^*$. Together with Step 1 this proves the theorem. $\blacksquare$
+For $\mathcal D_v(E)$ one computes $p=q=\frac{d(1-v)}{d+1}$ and $S=d(1-p)$, so $W(\mathcal D_v(E))=d-(d-t)\,p$. Thus (W) holds iff $p\ge\frac{b}{d-t}$. Using $u=s\sqrt{(d+1)/d}$ and the definition of $s$, $\frac{(d-1)u}{d-t}=s^2$, hence $\frac b{d-t}=1-s^2$. So simulability forces $\frac{d(1-v)}{d+1}\ge1-s^2$, i.e. $v\le\frac{(d+1)s^2-1}d=v^{\ast}$. Together with Step 1 this proves the theorem. $\blacksquare$
 
 ## Numerical checks
 
