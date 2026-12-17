@@ -4,11 +4,11 @@ Related to entry [N22](https://openquantumproblems.com/p/N22) of the Open Quantu
 
 ## Setting
 
-Let $`\mathbb C^{d+1}=\mathbb C^d\oplus\mathbb C f`$, $`d\ge2`$, with $`P_{\rm core}`$ the projector onto the first summand ("the core") and $`P_f=|f\rangle\langle f|`$. Let $`x_1,\dots,x_{d+1}\in\mathbb R^d`$ be unit vectors forming a regular simplex, $`\langle x_i,x_j\rangle=-1/d`$ for $`i\ne j`$, so that $`\sum_i P_i=\frac{d+1}{d}P_{\rm core}`$ with $`P_i=|x_i\rangle\langle x_i|`$. The **singly flagged regular simplex** is the $`(d+2)`$-outcome POVM
+Let $`\mathbb C^{d+1}=\mathbb C^d\oplus\mathbb C f`$, $`d\ge2`$, with $`P_{\mathrm{core}}`$ the projector onto the first summand ("the core") and $`P_f=|f\rangle\langle f|`$. Let $`x_1,\dots,x_{d+1}\in\mathbb R^d`$ be unit vectors forming a regular simplex, $`\langle x_i,x_j\rangle=-1/d`$ for $`i\ne j`$, so that $`\sum_i P_i=\frac{d+1}{d}P_{\mathrm{core}}`$ with $`P_i=|x_i\rangle\langle x_i|`$. The **singly flagged regular simplex** is the $`(d+2)`$-outcome POVM
 ```math
 E_i=\tfrac{d}{d+1}P_i\quad(i=1,\dots,d+1),\qquad E_f=P_f .
 ```
-For a POVM $`M`$ on $`\mathbb C^{d+1}`$ let $`\mathcal D_v(M)_a=vM_a+(1-v)\operatorname{Tr}(M_a)\,I/(d+1)`$. Let $`v^{\ast}(E)`$ be the largest $`v`$ for which $`\mathcal D_v(E)`$ is projective-simulable, i.e. a convex combination of projective measurements followed by classical relabelling of outcomes. Since a relabelled projective measurement is again a projective measurement with some outcomes possibly empty, it is enough to consider convex combinations of *labelled projective measurements* $`F=(F_1,\dots,F_{d+1},F_f)`$.
+For a POVM $`M`$ on $`\mathbb C^{d+1}`$ let $`\mathcal D_v(M)_a=vM_a+(1-v)\mathrm{Tr}(M_a)\,I/(d+1)`$. Let $`v^{\ast}(E)`$ be the largest $`v`$ for which $`\mathcal D_v(E)`$ is projective-simulable, i.e. a convex combination of projective measurements followed by classical relabelling of outcomes. Since a relabelled projective measurement is again a projective measurement with some outcomes possibly empty, it is enough to consider convex combinations of *labelled projective measurements* $`F=(F_1,\dots,F_{d+1},F_f)`$.
 
 ## Theorem
 
@@ -34,7 +34,7 @@ and the defining identity of $`s`$ is $`s\,(d\sqrt d-1)=(d-1)\sqrt{d+1}`$.
 
 For a POVM $`M`$ write
 ```math
-S(M)=\sum_{i=1}^{d+1}\operatorname{Tr}(P_iM_i),\qquad p(M)=\operatorname{Tr}\big(P_f(I-M_f)\big),\qquad q(M)=\operatorname{Tr}(P_{\rm core}M_f).
+S(M)=\sum_{i=1}^{d+1}\mathrm{Tr}(P_iM_i),\qquad p(M)=\mathrm{Tr}\big(P_f(I-M_f)\big),\qquad q(M)=\mathrm{Tr}(P_{\mathrm{core}}M_f).
 ```
 ## Step 1. Lower bound: an explicit simulation at $`v^{\ast}`$
 
@@ -46,7 +46,7 @@ For $`i\ne j`$ let $`y_i=x_i-\langle z,x_i\rangle z`$, the projections onto $`z^
 ```math
 F^{(j,\sigma)}_f=|z\rangle\langle z|,\qquad F^{(j,\sigma)}_i=|w_i\rangle\langle w_i|\ (i\ne j),\qquad F^{(j,\sigma)}_j=0 .
 ```
-*Score.* As $`w_i\perp z`$, $`\langle x_i,w_i\rangle=\langle y_i,w_i\rangle=(G_Y^{1/2})_{ii}`$. The vectors $`y_i`$ are permuted by the symmetries of the simplex that fix $`x_j`$, so all diagonal entries of $`G_Y^{1/2}`$ are equal to $`\operatorname{Tr}G_Y^{1/2}/d`$. Hence
+*Score.* As $`w_i\perp z`$, $`\langle x_i,w_i\rangle=\langle y_i,w_i\rangle=(G_Y^{1/2})_{ii}`$. The vectors $`y_i`$ are permuted by the symmetries of the simplex that fix $`x_j`$, so all diagonal entries of $`G_Y^{1/2}`$ are equal to $`\mathrm{Tr}G_Y^{1/2}/d`$. Hence
 ```math
 S(F^{(j,\sigma)})=d\Big(\frac{(d-1)\sqrt{(d+1)/d}+s/\sqrt d}{d}\Big)^2=\frac{\big((d-1)\sqrt{d+1}+s\big)^2}{d^2}=ds^2,
 ```
@@ -54,42 +54,42 @@ where the last equality is the defining identity of $`s`$ ($`(d-1)\sqrt{d+1}+s=d
 
 *Twirl.* Average $`F^{(j,\sigma)}`$ uniformly over $`\sigma`$ and over the symmetry group $`S_{d+1}`$ of the simplex (realised by real orthogonal maps $`O`$ of the core with $`Ox_i=x_{\pi(i)}`$, extended by $`Of=f`$), relabelling outcome $`i`$ to $`\pi(i)`$. Call the result $`\bar F`$; it is projective-simulable. Its properties:
 - The sign average kills all cross terms between the core and $`f`$.
-- The stabiliser of $`x_i`$ acts on $`x_i^\perp\cap\mathbb C^d`$ by the standard representation of $`S_d`$, which is irreducible and has no trivial component. Hence $`\bar F_i=\alpha P_i+\gamma(P_{\rm core}-P_i)+\varphi P_f`$, and $`\bar F_f=\mu P_f+\nu P_{\rm core}`$.
-- The constants follow from totals over the $`d+1`$ labels: the core labels receive $`d`$ basis vectors in each measurement, so $`\operatorname{Tr}\bar F_i=\frac d{d+1}`$; the total score is $`ds^2`$, so $`\alpha=\frac{ds^2}{d+1}`$; the $`f`$-weight of the core vectors is $`1-s^2`$, so $`\varphi=\frac{1-s^2}{d+1}`$. Further, $`\mu=s^2`$, and $`\nu=\frac{1-s^2}d`$ because the average of $`P_j`$ over $`j`$ is $`P_{\rm core}/d`$.
+- The stabiliser of $`x_i`$ acts on $`x_i^\perp\cap\mathbb C^d`$ by the standard representation of $`S_d`$, which is irreducible and has no trivial component. Hence $`\bar F_i=\alpha P_i+\gamma(P_{\mathrm{core}}-P_i)+\varphi P_f`$, and $`\bar F_f=\mu P_f+\nu P_{\mathrm{core}}`$.
+- The constants follow from totals over the $`d+1`$ labels: the core labels receive $`d`$ basis vectors in each measurement, so $`\mathrm{Tr}\bar F_i=\frac d{d+1}`$; the total score is $`ds^2`$, so $`\alpha=\frac{ds^2}{d+1}`$; the $`f`$-weight of the core vectors is $`1-s^2`$, so $`\varphi=\frac{1-s^2}{d+1}`$. Further, $`\mu=s^2`$, and $`\nu=\frac{1-s^2}d`$ because the average of $`P_j`$ over $`j`$ is $`P_{\mathrm{core}}/d`$.
 
-Put $`p^{\ast}=1-s^2`$. Then $`\mathcal D_{v}(E)`$ with $`v=v^{\ast}`$, i.e. $`d(1-v)/(d+1)=p^{\ast}`$, has exactly the same values: $`\operatorname{Tr}(P_i\cdot)=\frac{d}{d+1}(1-p^{\ast})=\frac{ds^2}{d+1}`$ and $`\langle f|\cdot|f\rangle=\frac{p^{\ast}}{d+1}`$ for outcome $`i`$, trace $`\frac d{d+1}`$, and $`1-p^{\ast}=s^2`$ on $`f`$ and $`p^{\ast}/d`$ on each core direction for outcome $`f`$. So $`\bar F=\mathcal D_{v^{\ast}}(E)`$, and $`v^{\ast}(E)\ge v^{\ast}`$.
+Put $`p^{\ast}=1-s^2`$. Then $`\mathcal D_{v}(E)`$ with $`v=v^{\ast}`$, i.e. $`d(1-v)/(d+1)=p^{\ast}`$, has exactly the same values: $`\mathrm{Tr}(P_i\cdot)=\frac{d}{d+1}(1-p^{\ast})=\frac{ds^2}{d+1}`$ and $`\langle f|\cdot|f\rangle=\frac{p^{\ast}}{d+1}`$ for outcome $`i`$, trace $`\frac d{d+1}`$, and $`1-p^{\ast}=s^2`$ on $`f`$ and $`p^{\ast}/d`$ on each core direction for outcome $`f`$. So $`\bar F=\mathcal D_{v^{\ast}}(E)`$, and $`v^{\ast}(E)\ge v^{\ast}`$.
 
 ## Step 2. Upper bound: a linear witness
 
 **Claim.** Every labelled projective measurement $`F`$ satisfies
 ```math
-W(F):=S(F)-b\,p(F)+(t+b)\,q(F)\ \le\ a. \tag{W}
+W(F):=S(F)-b\,p(F)+(t+b)\,q(F)\ \le\ a. \qquad\text{(W)}
 ```
-$`W`$ is linear in $`F`$, so (W) extends to all projective-simulable POVMs. Let $`k=\operatorname{rank}F_f`$ and $`\ell=d+1-k=\operatorname{rank}(I-F_f)`$. Then $`q-p=\operatorname{Tr}F_f-1=k-1`$.
+$`W`$ is linear in $`F`$, so (W) extends to all projective-simulable POVMs. Let $`k=\mathrm{rank}F_f`$ and $`\ell=d+1-k=\mathrm{rank}(I-F_f)`$. Then $`q-p=\mathrm{Tr}F_f-1=k-1`$.
 
-**Case $`k=0`$.** Then $`p=1`$, $`q=0`$, and $`S\le\sum_i\operatorname{Tr}(P_{\rm core}F_i)\le\operatorname{Tr}P_{\rm core}=d=a+b`$.
+**Case $`k=0`$.** Then $`p=1`$, $`q=0`$, and $`S\le\sum_i\mathrm{Tr}(P_{\mathrm{core}}F_i)\le\mathrm{Tr}P_{\mathrm{core}}=d=a+b`$.
 
 **Case $`k=d+1`$.** Then $`F_f=I`$, $`S=0`$, $`p=0`$, $`q=d`$, and (W) reads $`(t+b)d\le a`$. With $`t+b=1-\delta`$ and $`a=d-1+t+\delta`$, this is $`(d+1)\delta\ge1-t`$, i.e. $`(x^2+1)(x+1)\ge x^2+x+1`$, which holds.
 
-**Case $`k=1`$.** $`F_f=|z\rangle\langle z|`$ and $`p=q=1-|\langle f,z\rangle|^2`$. The other $`d`$ basis vectors use at most $`d`$ labels, so some label $`j`$ is unused. Let $`H=tP_j+u(P_{\rm core}-P_j)`$. For $`i\ne j`$, writing $`x_i=-\frac1dx_j+r_i`$ with $`r_i\perp x_j`$, $`\|r_i\|^2=1-\frac1{d^2}`$,
+**Case $`k=1`$.** $`F_f=|z\rangle\langle z|`$ and $`p=q=1-|\langle f,z\rangle|^2`$. The other $`d`$ basis vectors use at most $`d`$ labels, so some label $`j`$ is unused. Let $`H=tP_j+u(P_{\mathrm{core}}-P_j)`$. For $`i\ne j`$, writing $`x_i=-\frac1dx_j+r_i`$ with $`r_i\perp x_j`$, $`\|r_i\|^2=1-\frac1{d^2}`$,
 ```math
 \langle x_i,H^{-1}x_i\rangle=\frac{1}{d^2t}+\frac{1-1/d^2}{u}=1
 ```
 (this is the defining identity of $`s`$ again). By the rank-one Schur criterion, $`P_i\le H`$ for all $`i\ne j`$. Therefore
 ```math
-S\le\sum_{i\ne j}\operatorname{Tr}(HF_i)=\operatorname{Tr}\big(H(I-F_f)\big)=a-\langle z|H|z\rangle\le a-t\,q,
+S\le\sum_{i\ne j}\mathrm{Tr}(HF_i)=\mathrm{Tr}\big(H(I-F_f)\big)=a-\langle z|H|z\rangle\le a-t\,q,
 ```
-using $`H\ge tP_{\rm core}`$ (as $`u\ge t`$). This is (W), because $`p=q`$.
+using $`H\ge tP_{\mathrm{core}}`$ (as $`u\ge t`$). This is (W), because $`p=q`$.
 
 **Case $`2\le k\le d`$.** At most $`\ell\le d-1`$ core labels occur; enlarge them to a set $`J`$ of exactly $`\ell`$ labels. Let $`V`$ be the $`d\times\ell`$ matrix with columns $`x_i`$, $`i\in J`$, and $`G=V^{\ast}V`$. Its eigenvalues are $`\frac{d+1}d`$ (multiplicity $`\ell-1`$) and $`\frac{k}{d}`$ on the all-ones vector, because $`\|\sum_{i\in J}x_i\|^2=\ell k/d`$. Let
 ```math
-Z=\operatorname{Tr}\sqrt G=(\ell-1)\sqrt{\tfrac{d+1}d}+\sqrt{\tfrac kd},\qquad H=\frac Z\ell\sqrt{VV^{\ast}}.
+Z=\mathrm{Tr}\sqrt G=(\ell-1)\sqrt{\tfrac{d+1}d}+\sqrt{\tfrac kd},\qquad H=\frac Z\ell\sqrt{VV^{\ast}}.
 ```
-By symmetry the diagonal of $`\sqrt G`$ is constant, equal to $`Z/\ell`$. Since $`H^{+}=\frac\ell Z\,VG^{-3/2}V^{\ast}`$, we get $`\langle x_i,H^+x_i\rangle=\frac\ell Z(\sqrt G)_{ii}=1`$ for $`i\in J`$, so $`P_i\le H`$ by the Schur criterion. Hence $`S\le\operatorname{Tr}\big(H\,P_{\rm core}(I-F_f)P_{\rm core}\big)`$.
+By symmetry the diagonal of $`\sqrt G`$ is constant, equal to $`Z/\ell`$. Since $`H^{+}=\frac\ell Z\,VG^{-3/2}V^{\ast}`$, we get $`\langle x_i,H^+x_i\rangle=\frac\ell Z(\sqrt G)_{ii}=1`$ for $`i\in J`$, so $`P_i\le H`$ by the Schur criterion. Hence $`S\le\mathrm{Tr}\big(H\,P_{\mathrm{core}}(I-F_f)P_{\mathrm{core}}\big)`$.
 
-Let $`\Pi=I-F_f`$, a projector of rank $`\ell`$. Since $`\Pi P_{\rm core}\Pi=\Pi-|\Pi f\rangle\langle\Pi f|`$ and $`\|\Pi f\|^2=p`$, the operator $`P_{\rm core}\Pi P_{\rm core}`$ has nonzero eigenvalues $`1`$ (multiplicity $`\ell-1`$) and $`1-p`$. The nonzero eigenvalues of $`H`$ are $`\frac Z\ell\sqrt{\frac{d+1}d}`$ (multiplicity $`\ell-1`$) and the smaller one $`h_{\min}=\frac Z\ell\sqrt{\frac kd}`$. By von Neumann's trace inequality,
+Let $`\Pi=I-F_f`$, a projector of rank $`\ell`$. Since $`\Pi P_{\mathrm{core}}\Pi=\Pi-|\Pi f\rangle\langle\Pi f|`$ and $`\|\Pi f\|^2=p`$, the operator $`P_{\mathrm{core}}\Pi P_{\mathrm{core}}`$ has nonzero eigenvalues $`1`$ (multiplicity $`\ell-1`$) and $`1-p`$. The nonzero eigenvalues of $`H`$ are $`\frac Z\ell\sqrt{\frac{d+1}d}`$ (multiplicity $`\ell-1`$) and the smaller one $`h_{\min}=\frac Z\ell\sqrt{\frac kd}`$. By von Neumann's trace inequality,
 ```math
-S\le\operatorname{Tr}H-h_{\min}\,p=\frac{Z^2}\ell-h_{\min}\,p .
+S\le\mathrm{Tr}H-h_{\min}\,p=\frac{Z^2}\ell-h_{\min}\,p .
 ```
 The right-hand side of (W) is $`a+bp-(t+b)(p+k-1)=\ell-1+t+k\delta-tp`$. So (W) follows from the two inequalities
 ```math

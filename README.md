@@ -4,7 +4,7 @@
 
 Related to entry [N22](https://openquantumproblems.com/p/N22) of the Open Quantum Problems catalogue. This is **not** a solution of N22 and does not improve its known bounds. It gives the exact threshold of one family of measurements in every dimension.
 
-**Theorem.** Let $`\mathbb C^{d+1}=\mathbb C^d\oplus\mathbb C f`$ and let $`x_1,\dots,x_{d+1}`$ be a real regular simplex in $`\mathbb C^d`$. For the POVM $`E_i=\frac d{d+1}|x_i\rangle\langle x_i|`$, $`E_f=|f\rangle\langle f|`$, the largest visibility $`v`$ for which $`vE+(1-v)\operatorname{Tr}(E)\,I/(d+1)`$ is a mixture of relabelled projective measurements is
+**Theorem.** Let $`\mathbb C^{d+1}=\mathbb C^d\oplus\mathbb C f`$ and let $`x_1,\dots,x_{d+1}`$ be a real regular simplex in $`\mathbb C^d`$. For the POVM $`E_i=\frac d{d+1}|x_i\rangle\langle x_i|`$, $`E_f=|f\rangle\langle f|`$, the largest visibility $`v`$ for which $`vE+(1-v)\mathrm{Tr}(E)\,I/(d+1)`$ is a mixture of relabelled projective measurements is
 ```math
 v^{\ast}=\frac{(d+1)s^2-1}{d},\qquad s=\frac{(d-1)\sqrt{d+1}}{d\sqrt d-1}\qquad(d\ge2).
 ```

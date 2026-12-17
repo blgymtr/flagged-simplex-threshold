@@ -4,7 +4,7 @@
 
 Open Quantum Problems kataloğundaki [N22](https://openquantumproblems.com/p/N22) problemiyle ilgili. N22'yi çözmüyor ve bilinen sınırlarını iyileştirmiyor. Yalnız bir ölçüm ailesinin eşiğini her boyutta tam olarak veriyor.
 
-**Teorem.** $`\mathbb C^{d+1}=\mathbb C^d\oplus\mathbb C f`$ olsun, $`x_1,\dots,x_{d+1}`$ de $`\mathbb C^d`$ içinde gerçel bir düzenli simpleks. $`E_i=\frac d{d+1}|x_i\rangle\langle x_i|`$, $`E_f=|f\rangle\langle f|`$ ölçümü için, $`vE+(1-v)\operatorname{Tr}(E)\,I/(d+1)`$ ölçümünün yeniden etiketlenmiş projektif ölçümlerin karışımı olduğu en büyük $`v`$:
+**Teorem.** $`\mathbb C^{d+1}=\mathbb C^d\oplus\mathbb C f`$ olsun, $`x_1,\dots,x_{d+1}`$ de $`\mathbb C^d`$ içinde gerçel bir düzenli simpleks. $`E_i=\frac d{d+1}|x_i\rangle\langle x_i|`$, $`E_f=|f\rangle\langle f|`$ ölçümü için, $`vE+(1-v)\mathrm{Tr}(E)\,I/(d+1)`$ ölçümünün yeniden etiketlenmiş projektif ölçümlerin karışımı olduğu en büyük $`v`$:
 ```math
 v^{\ast}=\frac{(d+1)s^2-1}{d},\qquad s=\frac{(d-1)\sqrt{d+1}}{d\sqrt d-1}\qquad(d\ge2).
 ```
